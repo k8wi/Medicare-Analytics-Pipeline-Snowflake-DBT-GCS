@@ -154,25 +154,7 @@ python orchestration/pipeline.py
 
 ---
 
-## Example Analytics Questions
 
-* Which providers have the highest prescription spend by state?
-* Which specialties prescribe more branded drugs?
-* How does drug utilization change year-over-year?
-* Which providers are cost outliers?
-
----
-
-## Future Improvements
-
-* Airflow orchestration
-* CI/CD with GitHub Actions
-* dbt Cloud deployment
-* Great Expectations integration
-* Streamlit dashboard
-* Cost optimization monitoring
-
----
 
 ## Author
 
