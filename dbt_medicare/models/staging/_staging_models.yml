@@ -1,0 +1,42 @@
+version: 2
+
+models:
+
+  - name: stg_prescribers
+    description: "Cleaned provider dimension staging table"
+
+    columns:
+
+      - name: npi
+        description: "Provider NPI"
+        tests:
+          - not_null
+          - unique
+
+      - name: specialty
+        description: "Medical specialty"
+
+      - name: state
+        description: "Provider state"
+
+
+  - name: stg_drug_claims
+    description: "Cleaned claims staging model"
+
+    columns:
+
+      - name: npi
+        description: "Provider identifier"
+        tests:
+          - not_null
+
+      - name: drug_name
+        description: "Normalized brand drug name"
+        tests:
+          - not_null
+
+      - name: total_drug_cost
+        description: "Normalized drug spend"
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0

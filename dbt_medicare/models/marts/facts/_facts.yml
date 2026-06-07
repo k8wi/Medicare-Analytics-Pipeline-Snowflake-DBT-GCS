@@ -1,0 +1,53 @@
+version: 2
+
+models:
+
+  - name: fct_claims
+    description: "Central Medicare Part D claims fact table"
+
+    columns:
+
+      - name: claim_sk
+        description: "Fact table grain key"
+
+        tests:
+          - unique
+          - not_null
+
+      - name: provider_key
+        description: "Provider foreign key"
+
+        tests:
+          - relationships:
+              to: ref('dim_provider_current')
+              field: provider_key
+
+      - name: drug_key
+        description: "Drug foreign key"
+
+        tests:
+          - relationships:
+              to: ref('dim_drug')
+              field: drug_key
+
+      - name: total_drug_cost
+        description: "Drug spend"
+
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+
+
+  - name: fct_claims_enriched
+    description: "Analytics-ready enriched claims model"
+
+    columns:
+
+      - name: cost_z_score
+        description: "Standardized cost metric"
+
+      - name: log_cost
+        description: "Log transformed cost feature"
+
+      - name: clipped_cost
+        description: "Negative cost-safe value"

@@ -1,0 +1,22 @@
+dbt_medicare:
+  target: dev
+
+  outputs:
+
+    dev:
+      type: snowflake
+
+      account: "{{ env_var('SF_ACCOUNT') }}"
+      user: "{{ env_var('SF_USER') }}"
+      password: "{{ env_var('SF_PASSWORD') }}"
+      role: "{{ env_var('SF_ROLE') }}"
+
+      database: CMS_DW
+      warehouse: "{{ env_var('SF_WAREHOUSE') }}"
+
+      schema: analytics
+
+      threads: 8
+
+      client_session_keep_alive: false
+      query_tag: dbt_medicare_pipeline

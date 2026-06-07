@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Raw CMS Medicare Part D ingestion layer"
+
+    database: CMS_DW
+    schema: RAW
+
+    tables:
+      - name: raw_partd_prescribers
+        description: "Raw Medicare Part D provider and drug claims dataset"
+
+        columns:
+          - name: Prscrbr_NPI
+            description: "National Provider Identifier"
+
+          - name: Prscrbr_Last_Org_Name
+            description: "Provider last name"
+
+          - name: Prscrbr_First_Name
+            description: "Provider first name"
+
+          - name: Brnd_Name
+            description: "Brand drug name"
+
+          - name: Gnrc_Name
+            description: "Generic drug name"
+
+          - name: Tot_Drug_Cst
+            description: "Total drug cost"

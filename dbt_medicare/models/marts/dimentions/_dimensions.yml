@@ -1,0 +1,57 @@
+version: 2
+
+models:
+
+  - name: dim_drug
+    description: "Drug dimension table"
+
+    columns:
+
+      - name: drug_key
+        description: "Deterministic surrogate key"
+
+        tests:
+          - unique
+          - not_null
+
+      - name: drug_name
+        description: "Brand drug name"
+
+        tests:
+          - not_null
+
+      - name: generic_name
+        description: "Generic drug name"
+
+      - name: is_generic
+        description: "Y/N flag for generic drugs"
+
+        tests:
+          - accepted_values:
+              values: ['Y', 'N']
+
+
+  - name: dim_provider_current
+    description: "Current active provider dimension"
+
+    columns:
+
+      - name: provider_key
+        description: "Surrogate provider key"
+
+        tests:
+          - unique
+          - not_null
+
+      - name: npi
+        description: "Provider national identifier"
+
+        tests:
+          - unique
+          - not_null
+
+      - name: specialty
+        description: "Provider specialty"
+
+      - name: state
+        description: "Provider state"

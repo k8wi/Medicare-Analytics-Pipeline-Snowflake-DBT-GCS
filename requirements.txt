@@ -1,0 +1,13 @@
+dbt-core
+dbt-snowflake
+
+snowflake-connector-python
+snowflake-sqlalchemy
+sqlalchemy
+
+pandas
+numpy
+python-dotenv
+
+scikit-learn
+pyarrow

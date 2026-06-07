@@ -1,0 +1,39 @@
+version: 2
+
+snapshots:
+
+  - name: provider_snapshot
+    description: "Historical SCD Type 2 provider tracking"
+
+    columns:
+
+      - name: npi
+        description: "Provider identifier"
+
+        tests:
+          - not_null
+
+      - name: provider_name
+        description: "Provider full name"
+
+      - name: specialty
+        description: "Provider specialty history"
+
+      - name: state
+        description: "Provider state history"
+
+      - name: dbt_valid_from
+        description: "Record start timestamp"
+
+        tests:
+          - not_null
+
+      - name: dbt_valid_to
+        description: "Record end timestamp"
+
+      - name: dbt_scd_id
+        description: "dbt-generated snapshot identifier"
+
+        tests:
+          - unique
+          - not_null
