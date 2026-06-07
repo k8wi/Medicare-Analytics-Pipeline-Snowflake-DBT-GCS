@@ -8,26 +8,8 @@ This project ingests, transforms, validates, and enriches **26.7M+ Medicare pres
 
 ## Architecture
 
-```text
-GCS
- ↓
-Snowflake RAW Layer
- ↓
-dbt Staging Models
- ↓
-dbt Intermediate Models
- ↓
-dbt Marts
- ├── Dimensions
- ├── Facts
- └── Analytics Views
- ↓
-dbt Snapshots (SCD Type 2)
- ↓
-dbt Tests (Data Quality)
- ↓
-Python Analytics Enrichment
-```
+<img width="1499" height="3464" alt="architecture" src="https://github.com/user-attachments/assets/8fb4ebc5-fa48-4089-9d26-548ee4e496be" />
+
 
 ---
 
