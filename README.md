@@ -1,4 +1,4 @@
-# Medicare Analytics Pipeline (dbt + Snowflake)
+# Medicare Analytics Pipeline (Snowflake + DBT + GCS)
 
 An enterprise-style healthcare analytics pipeline built using **Snowflake**, **dbt**, **Python**, and **Google Cloud Storage (GCS)** for processing large-scale CMS Medicare Part D data.
 
